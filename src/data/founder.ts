@@ -54,7 +54,7 @@ export interface FounderData {
 }
 
 export const founderData: FounderData = {
-  name: "Y ISSAC",
+  name: "Y ISAAC BABU",
   role: "Founder",
   companyName: "FW Concepts",
   tagline: "Founder, FW Concepts",
