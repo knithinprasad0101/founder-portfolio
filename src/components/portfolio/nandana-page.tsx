@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { ErrorBoundary } from "./error-boundary";
 import { NandanaHeader } from "./nandana-header";
 import { NandanaHero } from "./nandana-hero";
 import { NandanaAbout } from "./nandana-about";
@@ -20,7 +22,7 @@ export function NandanaPage() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1200); // Elegant brief load
+    }, 1500); // Brief elegant load time
     return () => clearTimeout(timer);
   }, []);
 
@@ -35,14 +37,23 @@ export function NandanaPage() {
             transition={{ duration: 0.5, ease: "easeInOut" }}
             className="fixed inset-0 bg-[#FAF9F6] z-[9999] flex flex-col items-center justify-center gap-6"
           >
-            {/* Elegant Luxury loading spinner */}
+            {/* Elegant Luxury loading spinner with FW Logo */}
             <div className="relative flex items-center justify-center">
               <motion.div
                 animate={{ rotate: 360 }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                className="w-16 h-16 rounded-full border border-[#064e3b]/10 border-t-[#d4af37]"
+                transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}
+                className="w-20 h-20 rounded-full border border-[#064e3b]/10 border-t-[#d4af37]"
               />
-              <span className="absolute text-[10px] font-bold tracking-[0.2em] text-[#064e3b] uppercase">FW</span>
+              <div className="absolute w-12 h-12 flex items-center justify-center rounded-full overflow-hidden bg-white/50 backdrop-blur-sm shadow-inner">
+                <Image
+                  src="/images/fw-logo.png"
+                  alt="FW Concepts Gold Crest"
+                  width={32}
+                  height={32}
+                  className="object-contain"
+                  priority
+                />
+              </div>
             </div>
             
             <div className="flex flex-col items-center gap-1.5">
@@ -62,45 +73,64 @@ export function NandanaPage() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col min-h-screen w-full relative"
           >
-            {/* Header */}
-            <NandanaHeader founderName={nandanaData.name} />
+            {/* Header wrapped in ErrorBoundary */}
+            <ErrorBoundary>
+              <NandanaHeader founderName={nandanaData.name} />
+            </ErrorBoundary>
 
-            {/* Main Sections Stack */}
+            {/* Main Sections Stack wrapped in ErrorBoundaries */}
             <main className="flex-grow w-full relative">
+              <ErrorBoundary>
+                <NandanaHero
+                  name={nandanaData.name}
+                  role={nandanaData.role}
+                  companyName={nandanaData.companyName}
+                  tagline={nandanaData.tagline}
+                  intro={nandanaData.intro}
+                />
+              </ErrorBoundary>
               
-              <NandanaHero
-                name={nandanaData.name}
-                role={nandanaData.role}
-                companyName={nandanaData.companyName}
-                tagline={nandanaData.tagline}
-                intro={nandanaData.intro}
-              />
+              <ErrorBoundary>
+                <NandanaAbout bio={nandanaData.aboutText} />
+              </ErrorBoundary>
               
-              <NandanaAbout bio={nandanaData.aboutText} />
+              <ErrorBoundary>
+                <NandanaVentures ventures={nandanaData.ventures} />
+              </ErrorBoundary>
               
-              <NandanaVentures ventures={nandanaData.ventures} />
+              <ErrorBoundary>
+                <NandanaLeadership leadership={nandanaData.leadership} />
+              </ErrorBoundary>
               
-              <NandanaLeadership leadership={nandanaData.leadership} />
+              <ErrorBoundary>
+                <NandanaJourney journey={nandanaData.journey} />
+              </ErrorBoundary>
               
-              <NandanaJourney journey={nandanaData.journey} />
+              <ErrorBoundary>
+                <NandanaPhilosophy philosophy={nandanaData.philosophy} />
+              </ErrorBoundary>
               
-              <NandanaPhilosophy philosophy={nandanaData.philosophy} />
+              <ErrorBoundary>
+                <NandanaGallery images={nandanaData.gallery} />
+              </ErrorBoundary>
               
-              <NandanaGallery images={nandanaData.gallery} />
-              
-              <NandanaContact
-                name={nandanaData.name}
-                role={nandanaData.role}
-                companyName={nandanaData.companyName}
-                email={nandanaData.email}
-              />
+              <ErrorBoundary>
+                <NandanaContact
+                  name={nandanaData.name}
+                  role={nandanaData.role}
+                  companyName={nandanaData.companyName}
+                  email={nandanaData.email}
+                />
+              </ErrorBoundary>
             </main>
 
-            {/* Footer */}
-            <NandanaFooter
-              companyName={nandanaData.companyName}
-              role={nandanaData.role}
-            />
+            {/* Footer wrapped in ErrorBoundary */}
+            <ErrorBoundary>
+              <NandanaFooter
+                companyName={nandanaData.companyName}
+                role={nandanaData.role}
+              />
+            </ErrorBoundary>
           </motion.div>
         )}
       </AnimatePresence>

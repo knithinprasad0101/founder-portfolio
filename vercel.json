@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nandana.fwconcepts.co.in"
+        }
+      ],
+      "destination": "/nandana"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nandana.fwconcepts.in"
+        }
+      ],
+      "destination": "/nandana"
+    }
+  ]
+}

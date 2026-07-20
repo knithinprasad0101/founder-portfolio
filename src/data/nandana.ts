@@ -1,7 +1,7 @@
 export interface Venture {
   title: string;
   role: string;
-  status: "In Development" | "Launching" | "Coming Soon";
+  status: "Active" | "In Development" | "Launching" | "Coming Soon";
   description: string;
   image: string;
 }
@@ -46,7 +46,7 @@ export const nandanaData: NandanaData = {
   companyName: "FW Concepts",
   tagline: "Leadership. Trust. Growth. Professional Excellence.",
   email: "B.nandana417@gmail.com",
-  intro: "Leading the future of education, hospitality, and traditional brands with high-integrity leadership and vision.",
+  intro: "Leading the future of education and traditional brands with high-integrity leadership and vision.",
   aboutText: "Dedicated to helping students discover educational opportunities through innovation, trust, and personalized guidance. As Co-Founder & CEO of FW Concepts, she guides multiple high-growth business divisions, steering the company toward a legacy of excellence and trust.",
   ventures: [
     {
@@ -59,7 +59,7 @@ export const nandanaData: NandanaData = {
     {
       title: "JS Pride Goli Soda",
       role: "Co-Founder & Executive Leadership",
-      status: "Launching",
+      status: "Active",
       description: "Supporting the growth and strategic development of JS Pride Goli Soda, building a modern beverage brand while preserving the authenticity of traditional Indian Goli Soda.",
       image: "/images/soda-bottle.png"
     },

@@ -28,6 +28,8 @@ export function NandanaVentures({ ventures }: VenturesProps) {
   // Map status to specific color schemes
   const getStatusStyle = (status: string) => {
     switch (status) {
+      case "Active":
+        return "bg-[#064e3b]/5 text-[#064e3b] border-[#064e3b]/10";
       case "In Development":
         return "bg-emerald-50 text-emerald-800 border-emerald-200/50";
       case "Launching":
@@ -78,16 +80,20 @@ export function NandanaVentures({ ventures }: VenturesProps) {
               className="group relative flex flex-col h-full bg-white rounded-3xl border border-[#064e3b]/5 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-[#064e3b]/5 hover:border-[#d4af37]/30"
             >
               {/* Image Container with Zoom effect */}
-              <div className="relative w-full aspect-[16/10] overflow-hidden bg-stone-100 select-none">
+              <div className={`relative w-full aspect-[16/10] overflow-hidden select-none ${
+                venture.title === "JS Pride Goli Soda" ? "bg-white" : "bg-stone-100"
+              }`}>
                 <Image
                   src={venture.image}
                   alt={venture.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className={`transition-transform duration-700 group-hover:scale-105 ${
+                    venture.title === "JS Pride Goli Soda" ? "object-contain p-2" : "object-cover"
+                  }`}
                 />
                 {/* Soft Gradient Overlay on bottom of image */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
               </div>
 
               {/* Card Body */}

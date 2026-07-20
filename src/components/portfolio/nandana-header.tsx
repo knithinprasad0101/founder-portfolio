@@ -44,13 +44,13 @@ export function NandanaHeader({ founderName }: HeaderProps) {
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
           {/* Brand/Logo */}
           <a href="#" className="flex items-center gap-3 group">
-            <div className="relative w-8 h-8 rounded-full bg-gradient-to-tr from-[#064e3b] to-[#d4af37]/80 flex items-center justify-center overflow-hidden shadow-sm">
+            <div className="relative w-10 h-10 flex items-center justify-center overflow-hidden">
               <Image
                 src="/images/fw-logo.png"
                 alt="FW Concepts Logo"
-                width={20}
-                height={20}
-                className="object-contain filter invert brightness-200"
+                width={36}
+                height={36}
+                className="object-contain transform transition-transform group-hover:scale-110"
               />
             </div>
             <div className="flex flex-col">
