@@ -70,14 +70,17 @@ export function NandanaVentures({ ventures }: VenturesProps) {
         {/* 3-Card Responsive Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {ventures.map((venture, idx) => (
-            <motion.div
+            <motion.a
               key={venture.title}
+              href={venture.url}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 35 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: idx * 0.15 }}
               whileHover={{ y: -8 }}
-              className="group relative flex flex-col h-full bg-white rounded-3xl border border-[#064e3b]/5 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-[#064e3b]/5 hover:border-[#d4af37]/30"
+              className="group relative flex flex-col h-full bg-white rounded-3xl border border-[#064e3b]/5 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-[#064e3b]/5 hover:border-[#d4af37]/30 cursor-pointer"
             >
               {/* Image Container with Zoom effect */}
               <div className={`relative w-full aspect-[16/10] overflow-hidden select-none ${
@@ -138,7 +141,7 @@ export function NandanaVentures({ ventures }: VenturesProps) {
 
               {/* Subtle gold highlight border glow */}
               <div className="absolute inset-0 rounded-3xl border border-[#d4af37]/0 group-hover:border-[#d4af37]/20 pointer-events-none transition-colors duration-300" />
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>

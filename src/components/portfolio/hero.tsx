@@ -12,9 +12,10 @@ interface HeroProps {
   companyName: string;
   motto: string;
   intro: string;
+  imageUrl?: string;
 }
 
-export function Hero({ name, role, companyName, motto, intro }: HeroProps) {
+export function Hero({ name, role, companyName, motto, intro, imageUrl }: HeroProps) {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -158,7 +159,7 @@ export function Hero({ name, role, companyName, motto, intro }: HeroProps) {
           transition={{ duration: 1, ease: "easeOut", delay: 0.4 }}
           className="md:col-span-5 flex items-center justify-center"
         >
-          <Portrait name={name} />
+          <Portrait imageUrl={imageUrl} name={name} />
         </motion.div>
       </div>
     </section>

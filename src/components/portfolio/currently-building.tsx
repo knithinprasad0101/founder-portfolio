@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Flame, BookmarkCheck, Hourglass } from "lucide-react";
+import Image from "next/image";
 import { Venture } from "@/data/founder";
 
 import { GlowCard } from "./glow-card";
@@ -83,52 +84,83 @@ export function CurrentlyBuilding({ ventures }: CurrentlyBuildingProps) {
           {ventures.map((venture) => {
             const statusConfig = getStatusConfig(venture.status);
 
+            const CardContent = (
+              <GlowCard className="p-8 relative flex flex-col justify-between min-h-[340px] shadow-lg cursor-pointer group hover:border-amber-500/40">
+                {/* Background Image with Dark Overlay */}
+                {venture.logo && (
+                  <>
+                    <div className="absolute inset-0 z-0 pointer-events-none">
+                      <Image
+                        src={venture.logo}
+                        alt={venture.title}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, 30vw"
+                      />
+                    </div>
+                    <div className="absolute inset-0 bg-slate-950/85 dark:bg-slate-950/90 group-hover:bg-slate-950/80 transition-colors z-0 pointer-events-none" />
+                  </>
+                )}
+
+                {/* Content wrapper relative z-10 to stay on top of absolute background */}
+                <div className="relative z-10 flex flex-col justify-between h-full w-full">
+                  {/* Upper row: Status Chip & Link indicator */}
+                  <div className="flex justify-between items-start mb-6">
+                    <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] tracking-wider uppercase font-bold ${statusConfig.classes}`}>
+                      {statusConfig.icon}
+                      {statusConfig.label}
+                    </div>
+
+                    {venture.link && (
+                      <div
+                        className="p-2 rounded-full border border-slate-200/50 dark:border-slate-800/50 group-hover:bg-amber-500 group-hover:text-slate-950 group-hover:border-amber-500 text-slate-400 transition-colors"
+                      >
+                        <ExternalLink size={14} />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Middle row: Brand Title & Details */}
+                  <div className="flex-grow flex flex-col justify-center my-4">
+                    <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-4 uppercase tracking-wide group-hover:text-amber-500 transition-colors">
+                      {venture.title}
+                    </h3>
+                    <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-light">
+                      {venture.description}
+                    </p>
+                  </div>
+
+                  {/* Bottom row: Decorative Brand Identifier */}
+                  <div className="pt-6 border-t border-slate-100 dark:border-slate-800/40 flex items-center justify-between">
+                    <span className="text-[9px] tracking-widest text-slate-400 font-bold uppercase">
+                      FW Concepts Division
+                    </span>
+                    
+                    {/* Subtle ambient light indicator */}
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500/40 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </div>
+                </div>
+              </GlowCard>
+            );
+
             return (
               <motion.div
                 key={venture.title}
                 variants={itemVariants}
+                className="w-full"
               >
-                <GlowCard className="p-8 relative flex flex-col justify-between min-h-[320px] shadow-lg">
-                {/* Upper row: Status Chip */}
-                <div className="flex justify-between items-start mb-6">
-                  <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] tracking-wider uppercase font-bold ${statusConfig.classes}`}>
-                    {statusConfig.icon}
-                    {statusConfig.label}
-                  </div>
-
-                  {venture.link && (
-                    <a
-                      href={venture.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-400 transition-colors"
-                      aria-label={`Visit ${venture.title}`}
-                    >
-                      <ExternalLink size={14} />
-                    </a>
-                  )}
-                </div>
-
-                {/* Middle row: Brand Title & Details */}
-                <div className="flex-grow flex flex-col justify-center my-4">
-                  <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-slate-50 mb-4 uppercase tracking-wide group-hover:text-amber-500 transition-colors">
-                    {venture.title}
-                  </h3>
-                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-light">
-                    {venture.description}
-                  </p>
-                </div>
-
-                {/* Bottom row: Decorative Brand Identifier */}
-                <div className="pt-6 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between">
-                  <span className="text-[9px] tracking-widest text-slate-400 font-bold uppercase">
-                    FW Concepts Division
-                  </span>
-                  
-                  {/* Subtle ambient light indicator */}
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500/40 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                </GlowCard>
+                {venture.link ? (
+                  <a
+                    href={venture.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block h-full"
+                  >
+                    {CardContent}
+                  </a>
+                ) : (
+                  CardContent
+                )}
               </motion.div>
             );
           })}

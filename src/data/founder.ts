@@ -41,6 +41,7 @@ export interface FounderData {
   email: string;
   intro: string;
   bio: string;
+  imageUrl?: string;
   companyOverview: {
     description: string;
     focusAreas: string[];
@@ -60,6 +61,7 @@ export const founderData: FounderData = {
   tagline: "Founder, FW Concepts",
   motto: "Building Businesses. Creating Impact.",
   email: "jspridebapatla@gmail.com",
+  imageUrl: "/images/portrait.png",
   intro: "Building businesses that create long-term value through innovation, quality, and customer trust. FW Concepts is a growing organization focused on creating impactful brands across multiple industries.",
   bio: "Founder of FW Concepts dedicated to building sustainable businesses across multiple industries through innovation, quality, and customer trust.",
   companyOverview: {
@@ -106,17 +108,23 @@ export const founderData: FounderData = {
     {
       title: "JS Pride Goli Soda",
       status: "Active",
-      description: "Traditional Indian Goli Soda brand focused on quality, freshness, and authentic taste."
+      description: "Traditional Indian Goli Soda brand focused on quality, freshness, and authentic taste.",
+      logo: "/images/goli-soda.png",
+      link: "https://goli.fwconcepts.in"
     },
     {
       title: "Education Consultancy",
       status: "In Development",
-      description: "Helping students with educational guidance and consultancy services."
+      description: "Helping students with educational guidance and consultancy services.",
+      logo: "/images/education.png",
+      link: "https://consultancy.fwconcepts.in"
     },
     {
       title: "FW Concepts Resorts",
       status: "Coming Soon",
-      description: "Hospitality and resort venture planned under FW Concepts."
+      description: "Hospitality and resort venture planned under FW Concepts.",
+      logo: "/images/resorts.jpg",
+      link: "https://resorts.fwconcepts.in"
     }
   ],
   leadershipPhilosophy: [

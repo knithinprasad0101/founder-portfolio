@@ -4,6 +4,7 @@ export interface Venture {
   status: "Active" | "In Development" | "Launching" | "Coming Soon";
   description: string;
   image: string;
+  url: string;
 }
 
 export interface ValueCard {
@@ -54,21 +55,24 @@ export const nandanaData: NandanaData = {
       role: "CEO & Business Head",
       status: "In Development",
       description: "Leading the development of a modern education consultancy platform focused on admissions guidance, student counseling, career planning, and connecting students with the right educational opportunities.",
-      image: "/images/consultancy.jpg"
+      image: "/images/consultancy.jpg",
+      url: "https://consultancy.fwconcepts.in"
     },
     {
       title: "JS Pride Goli Soda",
       role: "Co-Founder & Executive Leadership",
       status: "Active",
       description: "Supporting the growth and strategic development of JS Pride Goli Soda, building a modern beverage brand while preserving the authenticity of traditional Indian Goli Soda.",
-      image: "/images/soda-bottle.png"
+      image: "/images/soda-bottle.png",
+      url: "https://goli.fwconcepts.in"
     },
     {
       title: "FW Resorts",
       role: "Co-Founder & Executive Leadership",
       status: "Coming Soon",
       description: "Planning a premium hospitality and resort experience focused on luxury, comfort, nature, and exceptional customer experiences.",
-      image: "/images/resort.png"
+      image: "/images/resort.jpg",
+      url: "https://resorts.fwconcepts.in"
     }
   ],
   leadership: [

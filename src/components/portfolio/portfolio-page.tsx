@@ -43,6 +43,7 @@ export function PortfolioPage() {
                 companyName={founderData.companyName}
                 motto={founderData.motto}
                 intro={founderData.intro}
+                imageUrl={founderData.imageUrl}
               />
               <About bio={founderData.bio} />
               <CompanyOverview />
